@@ -1,0 +1,304 @@
+{
+  "cases": [
+    {
+      "case": "format_required_fields_present",
+      "detail": "sfDestination and sfAmount plus common required fields present: format ok",
+      "pass": true
+    },
+    {
+      "case": "format_missing_destination_or_amount_rejected",
+      "detail": "sfDestination or sfAmount absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_missing_common_required_rejected",
+      "detail": "sfAccount or sfFee absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_optional_fields_absent_ok",
+      "detail": "condition, both times, destination tag and every common optional absent: format ok (preflight is separate)",
+      "pass": true
+    },
+    {
+      "case": "gate_no_amendment_never_disabled",
+      "detail": "amendment slot uint256{} maps to no feature and no checkExtraFeatures override: no type gate fires",
+      "pass": true
+    },
+    {
+      "case": "flags_fix1543_low_bit_invalid",
+      "detail": "fix1543 on: flags=0x00000001 and 0xFFFFFFFF intersect tfUniversalMask -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_fix1543_universal_bits_pass",
+      "detail": "fix1543 on: 0, tfFullyCanonicalSig, and both universal bits (batch enabled) pass",
+      "pass": true
+    },
+    {
+      "case": "flags_pre_fix1543_any_flags_allowed",
+      "detail": "fix1543 off: mask is 0, so even 0xFFFFFFFF passes the mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG under either mask",
+      "pass": true
+    },
+    {
+      "case": "preflight_xrp_zero_or_negative_bad_amount",
+      "detail": "XRP amount 0 or negative -> temBAD_AMOUNT",
+      "pass": true
+    },
+    {
+      "case": "preflight_xrp_positive_finish_only_passes",
+      "detail": "positive XRP with only sfFinishAfter passes preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_token_without_token_escrow_bad_amount",
+      "detail": "non-XRP amount with featureTokenEscrow off -> temBAD_AMOUNT, before any helper check",
+      "pass": true
+    },
+    {
+      "case": "preflight_issue_native_or_nonpositive_bad_amount",
+      "detail": "Issue amount native or <= 0 -> temBAD_AMOUNT",
+      "pass": true
+    },
+    {
+      "case": "preflight_issue_bad_currency_after_amount",
+      "detail": "positive Issue amount with badCurrency -> temBAD_CURRENCY; nonpositive masks it",
+      "pass": true
+    },
+    {
+      "case": "preflight_mpt_without_mptokens_v1_disabled",
+      "detail": "MPT amount with featureMPTokensV1 off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "preflight_mpt_native_over_max_or_nonpositive",
+      "detail": "MPT amount native, above maxMPTokenAmount, or <= 0 -> temBAD_AMOUNT",
+      "pass": true
+    },
+    {
+      "case": "preflight_neither_time_bad_expiration",
+      "detail": "neither sfCancelAfter nor sfFinishAfter -> temBAD_EXPIRATION",
+      "pass": true
+    },
+    {
+      "case": "preflight_cancel_not_after_finish_bad_expiration",
+      "detail": "cancel equal to finish, or cancel before finish -> temBAD_EXPIRATION",
+      "pass": true
+    },
+    {
+      "case": "preflight_fix1571_cancel_only_no_condition_malformed",
+      "detail": "fix1571 on, cancel only, no condition -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_fix1571_condition_satisfies_cancel_only",
+      "detail": "fix1571 on, cancel only with a preimage condition passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_pre_fix1571_cancel_only_passes",
+      "detail": "fix1571 off, cancel only, no condition passes preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_condition_malformed",
+      "detail": "condition bytes that do not deserialize -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_condition_type_suite_gate",
+      "detail": "non-preimage condition without featureCryptoConditionsSuite -> temDISABLED; with the suite, or preimage without it, passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_amount_precedes_expiration_and_condition",
+      "detail": "bad amount masks missing times and a malformed condition",
+      "pass": true
+    },
+    {
+      "case": "preclaim_dest_absent_no_dst",
+      "detail": "destination account absent -> tecNO_DST",
+      "pass": true
+    },
+    {
+      "case": "preclaim_pseudo_dest_no_permission",
+      "detail": "pseudo-account destination -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "preclaim_dest_checks_precede_token_helper",
+      "detail": "absent or pseudo destination masks every token-helper failure",
+      "pass": true
+    },
+    {
+      "case": "preclaim_token_without_token_escrow_disabled",
+      "detail": "non-XRP amount reaching preclaim with featureTokenEscrow off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_issuer_is_account_no_permission",
+      "detail": "Issue issuer equal to the account -> tecNO_PERMISSION, first helper check",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_issuer_absent_or_no_locking",
+      "detail": "issuer account absent -> tecNO_ISSUER; issuer without lsfAllowTrustLineLocking -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_no_trust_line",
+      "detail": "no trust line to the issuer -> tecNO_LINE",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_balance_sign_address_rule",
+      "detail": "positive balance with issuer below account, or negative with issuer above -> tecNO_PERMISSION; matching signs pass this check",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_require_auth_passthrough_order",
+      "detail": "requireAuth failure for account propagates before the destination check",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_frozen_account_or_dest",
+      "detail": "issuer froze the account or the destination -> tecFROZEN",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_insufficient_funds_boundaries",
+      "detail": "spendable 0, negative, or below amount -> tecINSUFFICIENT_FUNDS; exactly amount passes",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_precision_loss_last",
+      "detail": "sufficient spendable but not canAdd -> tecPRECISION_LOSS; insufficient masks it",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_issuance_and_flag_checks",
+      "detail": "issuance absent -> tecOBJECT_NOT_FOUND; no lsfMPTCanEscrow or issuer mismatch -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_token_auth_locked_transfer",
+      "detail": "no MPToken -> tecOBJECT_NOT_FOUND; auth failure propagates; frozen -> tecLOCKED; canTransfer failure propagates",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_insufficient_and_exact_pass",
+      "detail": "MPT spendable below amount -> tecINSUFFICIENT_FUNDS; exactly amount passes",
+      "pass": true
+    },
+    {
+      "case": "apply_fix1571_past_cancel_or_finish_no_permission",
+      "detail": "fix1571 on: close time strictly after cancel or finish -> tecNO_PERMISSION, cancel checked first",
+      "pass": true
+    },
+    {
+      "case": "apply_time_equality_fix1571_vs_pre_fix",
+      "detail": "time equal to close: passes under fix1571 (after is strict), fails pre-fix (>= comparison)",
+      "pass": true
+    },
+    {
+      "case": "apply_account_absent_tef_internal_after_times",
+      "detail": "past time masks absent account; with future times, absent account -> tefINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "apply_insufficient_reserve_boundary",
+      "detail": "balance below reserve(ownerCount+1) -> tecINSUFFICIENT_RESERVE; balance equal to reserve passes that check",
+      "pass": true
+    },
+    {
+      "case": "apply_xrp_unfunded_boundary",
+      "detail": "balance covers reserve but not reserve+amount -> tecUNFUNDED; exactly reserve+amount passes",
+      "pass": true
+    },
+    {
+      "case": "apply_dest_absent_and_tag_needed",
+      "detail": "destination absent in doApply -> tecNO_DST; lsfRequireDestTag without sfDestinationTag -> tecDST_TAG_NEEDED; tag present passes",
+      "pass": true
+    },
+    {
+      "case": "apply_disallow_xrp_deposit_auth_gate",
+      "detail": "lsfDisallowXRP destination: tecNO_TARGET only when featureDepositAuth is off",
+      "pass": true
+    },
+    {
+      "case": "apply_xrp_success_effects_order",
+      "detail": "XRP success: insert, sequence field, owner dir, destination dir, deduct, owner count +1, update",
+      "pass": true
+    },
+    {
+      "case": "apply_self_send_no_destination_node",
+      "detail": "destination equal to account: no destination directory insert",
+      "pass": true
+    },
+    {
+      "case": "apply_token_issuer_dir_and_transfer_rate",
+      "detail": "Issue escrow with distinct issuer and non-parity rate: transfer rate set, issuer directory inserted, token locked instead of XRP deducted",
+      "pass": true
+    },
+    {
+      "case": "apply_mpt_no_issuer_dir_no_parity_rate_field",
+      "detail": "MPT escrow: no issuer directory insert; parity rate sets no sfTransferRate",
+      "pass": true
+    },
+    {
+      "case": "apply_pre_keylet_fix_no_sequence_field",
+      "detail": "fixIncludeKeyletFields off: entry inserted without sfSequence",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_full_ordering",
+      "detail": "owner, destination, then issuer directory failure -> tecDIR_FULL with earlier effects kept and no count increment",
+      "pass": true
+    },
+    {
+      "case": "apply_lock_failure_and_issuer_sender",
+      "detail": "token lock failure propagates after directory inserts; issuer equal to sender -> tecINTERNAL; neither increments the owner count",
+      "pass": true
+    },
+    {
+      "case": "flow_format_precedes_flags_and_preflight",
+      "detail": "missing sfAmount plus invalid flag: format_rejected, nothing else reached",
+      "pass": true
+    },
+    {
+      "case": "flow_flag_precedes_own_preflight",
+      "detail": "invalid flag plus zero amount -> temINVALID_FLAG, own preflight not reached",
+      "pass": true
+    },
+    {
+      "case": "flow_preflight_precedes_preclaim_and_apply",
+      "detail": "missing times plus absent destination -> temBAD_EXPIRATION from preflight",
+      "pass": true
+    },
+    {
+      "case": "flow_generic_preclaim_failure_passthrough",
+      "detail": "a generic preclaim failure propagates before own preclaim and doApply",
+      "pass": true
+    },
+    {
+      "case": "flow_preclaim_blocks_apply_creation",
+      "detail": "pseudo destination: tecNO_PERMISSION, no escrow inserted",
+      "pass": true
+    },
+    {
+      "case": "flow_full_success_creates_escrow",
+      "detail": "valid XRP escrow end to end: tesSUCCESS, insert first, account update last",
+      "pass": true
+    }
+  ],
+  "digest": "aaeff54f50d2ae544e89e3ae197e26a41461339c19b888b9d08e9b9c30e9fc96",
+  "overall_pass": true,
+  "passed": 59,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 59
+}
